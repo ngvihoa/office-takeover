@@ -2,6 +2,20 @@ import { expect, test } from '@playwright/test';
 
 for (const scale of [1, 2, 3]) {
   test(`design system renders all sections at S=${scale}`, async ({ page }, info) => {
+    await page.setViewportSize({ width: 640 * scale, height: 360 * scale });
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Office Takeover', level: 1 })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Chơi với bot', exact: true })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const home = page.getByRole('region', { name: 'Trang chủ' });
+    const panel = await home.locator('.home-screen').boundingBox();
+    expect(panel).not.toBeNull();
+    expect(panel?.y).toBeGreaterThanOrEqual(0);
+    expect((panel?.y ?? 0) + (panel?.height ?? 0)).toBeLessThanOrEqual(360 * scale);
+    const homePath = info.outputPath(`home-branding-s${scale}.png`);
+    await page.screenshot({ path: homePath, animations: 'disabled' });
+    await info.attach(`Trang chủ S${scale}`, { path: homePath, contentType: 'image/png' });
+
     await page.setViewportSize({ width: 700 * scale, height: 450 * scale });
     await page.goto('/dev/ui');
     await page.getByRole('button', { name: `${scale}×`, exact: true }).click();
@@ -63,6 +77,7 @@ for (const scale of [1, 2, 3]) {
     expect(await sections.evaluateAll((sections) => sections.map((section) => section.id))).toEqual(
       expect.arrayContaining([
         'screen',
+        'branding',
         'app-screens',
         'benchmark',
         'employees',
@@ -97,6 +112,21 @@ for (const scale of [1, 2, 3]) {
         }));
         expect(dimensions.width).toBe(dimensions.cssWidth);
         expect(dimensions.height).toBe(dimensions.cssHeight);
+        expect(dimensions.rendering).toBe('pixelated');
+      }
+      for (const image of await section.locator('img').all()) {
+        await expect(image).toBeVisible();
+        const dimensions = await image.evaluate((image: HTMLImageElement) => ({
+          loaded: image.complete && image.naturalWidth > 0,
+          width: image.naturalWidth,
+          height: image.naturalHeight,
+          cssWidth: Number.parseFloat(getComputedStyle(image).width),
+          cssHeight: Number.parseFloat(getComputedStyle(image).height),
+          rendering: getComputedStyle(image).imageRendering,
+        }));
+        expect(dimensions.loaded).toBe(true);
+        expect(dimensions.cssWidth).toBe(dimensions.width * scale);
+        expect(dimensions.cssHeight).toBe(dimensions.height * scale);
         expect(dimensions.rendering).toBe('pixelated');
       }
       // Nine full-screen states in one S=3 image exhaust Chromium's screenshot memory.

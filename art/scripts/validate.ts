@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { PNG } from 'pngjs';
 import { DERIVED, PALETTE, TEAM_IDS } from '../../packages/design/src/tokens';
+import { brandingSpecs } from '../src/branding';
 import { sources } from '../src/manifest';
 import { type FrameSpec, hexAt, OUT, PLACEHOLDERS, ROOT, readJson, readPng } from './lib';
 
@@ -116,9 +117,19 @@ export function validateDirectory(
   );
 }
 
+export function validateBranding(directory = resolve(OUT, 'branding')): void {
+  const expected = brandingSpecs.map((spec) => `${spec.name}.png`).sort();
+  if (JSON.stringify(readdirSync(directory).sort()) !== JSON.stringify(expected)) {
+    throw new Error('Branding: missing or unexpected output files');
+  }
+  for (const spec of brandingSpecs) validateImage(readPng(resolve(directory, `${spec.name}.png`)), spec, 'output');
+  console.log(`Validated ${brandingSpecs.length} branding images: alpha, palette, dimensions and canvas metadata.`);
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const mode = process.argv[2];
-  if (mode !== 'source' && mode !== 'output')
-    throw new Error('Usage: tsx art/scripts/validate.ts source|output [directory]');
-  validateDirectory(mode, process.argv[3] ? resolve(process.argv[3]) : undefined);
+  const directory = process.argv[3] ? resolve(process.argv[3]) : undefined;
+  if (mode === 'branding') validateBranding(directory);
+  else if (mode === 'source' || mode === 'output') validateDirectory(mode, directory);
+  else throw new Error('Usage: tsx art/scripts/validate.ts source|output|branding [directory]');
 }

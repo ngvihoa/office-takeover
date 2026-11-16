@@ -101,7 +101,7 @@ export function HomeScreen({
     <section class="screen-layer" aria-label="Trang chủ">
       <Panel class="screen-panel home-screen" title="Văn phòng của bạn">
         <div class="screen-stack home-content">
-          <Logo scale={2.5} />
+          <Logo />
           <div class="screen-stack home-buttons">
             <Button variant="primary" size="L" icon="play" block onClick={onPlay}>
               Chơi với bot

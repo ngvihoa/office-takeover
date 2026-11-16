@@ -6,6 +6,7 @@ apps/client/public/art/atlas.png
 apps/client/public/art/atlas.json
 apps/client/public/art/manifest.json
 apps/client/public/art/digits.xml
+apps/client/public/art/branding
 *.log
 *.tsbuildinfo
 playwright-report

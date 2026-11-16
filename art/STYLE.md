@@ -45,6 +45,10 @@ riêng bằng `pnpm exec tsx art/scripts/<tên>.ts`:
 5. `pack`: kiểm lại output, xếp atlas, kiểm byte của từng frame, xuất runtime.
 6. `contact-sheet`: `out/contact-sheet.png`, đủ tên frame và kích thước, preview
    ×2 trên caro. Không dùng font hệ thống để vẽ nhãn.
+7. `build-branding`: bitmap `src/branding.json` theo hợp đồng `src/branding.ts`
+   → bốn PNG logo/mascot/favicon trong `out/branding/`, kiểm bằng validator,
+   xuất `public/art/branding/` và `out/branding-contact-sheet.png`.
+   Đây là asset DOM V1, không đóng vào atlas gameplay. Build không đọc `research/`.
 
 Validator nhận thư mục tùy chọn làm đối số thứ ba để kiểm bản sao thử nghiệm:
 `pnpm exec tsx art/scripts/validate.ts output /tmp/art-probe`.

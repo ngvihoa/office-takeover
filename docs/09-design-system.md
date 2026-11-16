@@ -162,6 +162,14 @@ Không có âm thanh khi hover (văn phòng). Âm lượng UI theo thanh âm lư
 
 ## 8. Component
 
+### Logo (DOM, V1)
+
+- Dùng logo đã duyệt ở Art bible mục 5.1: một Tủ Trưởng B thay O trong TAKEOVER, không lặp mascot.
+- Ảnh nền trong suốt **240×100 lpx**, phóng đúng S nguyên bằng `image-rendering: pixelated`; khai báo sẵn chiều rộng/cao để không đẩy nút khi ảnh tải xong.
+- Nằm trong heading cấp 1 có tên truy cập **Office Takeover**, bên dưới là badge V1 và câu “Thâu tóm văn phòng, từng phòng một”. Không thêm hiệu ứng hoặc bóng lên ảnh đã có viền/bóng pixel.
+- Trang chủ giữ các nút hiện có; khoảng cách giữa các nhóm 12lpx, padding dọc nội dung 8lpx để đủ bốn nút trong 640×360.
+- Favicon là mặt Tủ Trưởng 16×16 và 32×32, sinh cùng nguồn branding. `/dev/ui#branding` hiển thị logo, mascot rời và favicon tại S đang chọn; trang chủ mẫu dùng đúng component thật.
+
 Ký hiệu nơi dùng: **DOM** (Preact) · **CV** (Phaser canvas) · **Cả hai** (phải trông giống hệt nhau).
 
 ### 8.1 Button (DOM, CV ở menu tạm dừng)

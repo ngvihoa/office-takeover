@@ -48,6 +48,7 @@ import {
   Button,
   Icon,
   Kbd,
+  Logo,
   Panel,
   PlayerChip,
   Stamp,
@@ -311,6 +312,7 @@ export function DevUI() {
       <nav class="dev-nav t-body">
         {[
           ['screen', 'Màn hình mẫu'],
+          ['branding', 'Logo và mascot'],
           ['app-screens', 'Menu offline'],
           ['benchmark', 'Đo hiệu năng'],
           ['color', 'Màu'],
@@ -356,6 +358,33 @@ export function DevUI() {
             onPlay={() => document.getElementById('app-screens')?.scrollIntoView()}
             onSettings={() => setSettingsOpen(true)}
           />
+        </div>
+      </Section>
+
+      <Section
+        id="branding"
+        title="Logo và mascot"
+        note="Bản đã duyệt: một Tủ Trưởng thay chữ O trong TAKEOVER. Ảnh phóng theo S nguyên, không thêm chuyển động."
+      >
+        <div class="row">
+          <Spec label="Logo 240×100">
+            <Logo />
+          </Spec>
+          {[
+            ['mascot', 64, 'Tủ Trưởng B'],
+            ['favicon-16', 16, 'Favicon 16×16'],
+            ['favicon-32', 32, 'Favicon 32×32'],
+          ].map(([name, size, label]) => (
+            <Spec key={name} label={String(label)}>
+              <img
+                src={`/art/branding/${name}.png`}
+                width={Number(size)}
+                height={Number(size)}
+                alt={String(label)}
+                style={{ width: `calc(var(--n) * ${size})`, height: `calc(var(--n) * ${size})` }}
+              />
+            </Spec>
+          ))}
         </div>
       </Section>
 

@@ -9,7 +9,7 @@
     "deploy:worker": "pnpm build && pnpm --filter @ot/server run deploy",
     "art:build": "tsx art/scripts/build.ts",
     "art:sfx": "tsx art/scripts/build-sfx.ts",
-    "art:validate": "tsx art/scripts/validate.ts source && tsx art/scripts/validate.ts output",
+    "art:validate": "tsx art/scripts/validate.ts source && tsx art/scripts/validate.ts output && tsx art/scripts/validate.ts branding",
     "art:typecheck": "tsc -p art/tsconfig.json",
     "test": "vitest run",
     "test:e2e": "pnpm art:build && playwright test",

@@ -73,6 +73,16 @@ Sprite có phần màu đội (ghế, áo nhân viên, thảm cửa) được v�
 | Icon kỹ năng V2, icon sự kiện, sprite "sếp" | V2 |
 | Bộ phận avatar | V2 |
 
+### 5.1 Logo đã chốt (16/11/2026)
+
+- **Mascot:** Tủ Trưởng B — tủ hồ sơ hai ngăn, nét mặt đắc ý, cà vạt magenta, cầm con dấu.
+- **Bố cục:** tên game hai dòng `OFFICE / TAKEOVER`. Duy nhất một mascot thay chữ O trong TAKEOVER; tay trái vịn chữ E, tay phải đóng dấu lên chữ V. Dòng OFFICE giữ nguyên các chữ cái. Không dùng lại phương án hai mascot giống nhau thay cả hai chữ O.
+- **Màu:** kem giấy, nâu đất, viền ink; OFFICE trắng, TAKEOVER magenta. Toàn bộ thuộc ENDESGA 32, pixel sắc nét, alpha chỉ 0 hoặc 255.
+- **Bản duyệt:** [contact sheet](../research/logo-sketches/logo-b-refined-contact-sheet.png). [Logo nền trong suốt 240×100](../research/logo-sketches/logo-b-refined-native.png); [mascot B 64×64](../research/logo-sketches/mascot-b.png); favicon [16×16](../research/logo-sketches/favicon-16.png) và [32×32](../research/logo-sketches/favicon-32.png) dùng mặt tủ rút gọn cùng nhân vật.
+- **Nguồn chính thức:** `art/src/branding.json` lưu bitmap dạng chữ khớp từng pixel bản duyệt; `art/src/branding.ts` khai báo palette token và kích thước. Không phụ thuộc `research/` khi build.
+- **Tái tạo và kiểm:** `pnpm art:build` sinh bốn PNG riêng trong `art/out/branding/`, kiểm bằng `validateImage`/`validateBranding` từ `art/scripts/validate.ts`, rồi xuất vào `apps/client/public/art/branding/`. `pnpm art:validate` kiểm cả branding; contact sheet ở `art/out/branding-contact-sheet.png`.
+- **Tích hợp:** component `Logo` dùng PNG nền trong suốt ở trang chủ; HTML dùng favicon 16×16 và 32×32. `/dev/ui#branding` hiển thị logo, mascot và favicon theo S=1/2/3. Branding nằm ngoài atlas của trận đấu; chưa thêm mascot vào HUD, lobby hoặc hiệu ứng.
+
 ## 6. Pipeline sinh asset (toàn bộ miễn phí)
 ```
 art/
