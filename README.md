@@ -14,23 +14,23 @@ Game chiến thuật thời gian thực trên trình duyệt máy tính. Điều
 
 ## Chế độ chơi
 
-| Chế độ | Cách bắt đầu |
-| --- | --- |
+| Chế độ          | Cách bắt đầu                                                                                                          |
+| --------------- | --------------------------------------------------------------------------------------------------------------------- |
 | Chơi trực tuyến | Tạo phòng 2, 3 hoặc 4 ghế, chọn bản đồ rồi gửi link mời hoặc mã phòng cho đồng nghiệp. Có thể thêm bot vào ghế trống. |
-| Chơi với bot | Chọn bản đồ và đấu với 1–3 bot. Mỗi bot có độ khó Dễ hoặc Thường. |
-| Hướng dẫn | Qua ba bài tập về điều quân, nâng cấp phòng, dùng kỹ năng và đấu với bot. |
+| Chơi với bot    | Chọn bản đồ và đấu với 1–3 bot. Mỗi bot có độ khó Dễ hoặc Thường.                                                     |
+| Hướng dẫn       | Qua ba bài tập về điều quân, nâng cấp phòng, dùng kỹ năng và đấu với bot.                                             |
 
 ## Cách chơi
 
 Mỗi phòng của bạn tự tuyển thêm nhân viên. Chiếm phòng mới để mở rộng lực lượng, hoặc giữ quân lại để nâng cấp phòng và tăng sức chứa.
 
-| Thao tác | Điều khiển |
-| --- | --- |
-| Điều quân | Kéo từ phòng của bạn tới phòng đích. Kéo qua nhiều phòng của mình để gom quân, hoặc chọn phòng trước rồi nhấp phải vào đích. |
-| Chọn phòng | Nhấp trái, giữ Ctrl để chọn thêm, kéo khung trên nền hoặc bấm `Space` để chọn tất cả. |
-| Đổi tỉ lệ gửi | Cuộn chuột hoặc bấm `1`–`4` tương ứng 25%, 50%, 75% và 100%. |
-| Nâng cấp phòng | Nhấp đúp hoặc chọn phòng rồi bấm `E`. |
-| Dùng kỹ năng | `Q` kích hoạt Deadline để tăng tốc toàn quân. `W` bật Coffee Break, sau đó chọn phòng của bạn để bổ sung quân. |
+| Thao tác       | Điều khiển                                                                                                                   |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Điều quân      | Kéo từ phòng của bạn tới phòng đích. Kéo qua nhiều phòng của mình để gom quân, hoặc chọn phòng trước rồi nhấp phải vào đích. |
+| Chọn phòng     | Nhấp trái, giữ Ctrl để chọn thêm, kéo khung trên nền hoặc bấm `Space` để chọn tất cả.                                        |
+| Đổi tỉ lệ gửi  | Cuộn chuột hoặc bấm `1`–`4` tương ứng 25%, 50%, 75% và 100%.                                                                 |
+| Nâng cấp phòng | Nhấp đúp hoặc chọn phòng rồi bấm `E`.                                                                                        |
+| Dùng kỹ năng   | `Q` kích hoạt Deadline để tăng tốc toàn quân. `W` bật Coffee Break, sau đó chọn phòng của bạn để bổ sung quân.               |
 
 ## Chạy local
 
@@ -51,13 +51,13 @@ pnpm --filter @ot/server dev
 
 ## Cấu trúc dự án
 
-| Thư mục | Vai trò |
-| --- | --- |
-| [`apps/client`](apps/client/) | Giao diện tiếng Việt với Preact và màn chơi pixel với Phaser. |
-| [`apps/server`](apps/server/) | Cloudflare Worker phục vụ game, Durable Objects quản lý phòng WebSocket và D1 lưu telemetry ẩn danh. |
-| [`packages/sim`](packages/sim/) | Luật chơi tất định, bản đồ, bot và giao thức đồng bộ trận. |
-| [`packages/design`](packages/design/) | Token giao diện và các hàm vẽ dùng chung cho game và trang design system. |
-| [`art`](art/) | Nguồn sprite, âm thanh, công cụ sinh và kiểm tra asset. |
+| Thư mục                               | Vai trò                                                                                              |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| [`apps/client`](apps/client/)         | Giao diện tiếng Việt với Preact và màn chơi pixel với Phaser.                                        |
+| [`apps/server`](apps/server/)         | Cloudflare Worker phục vụ game, Durable Objects quản lý phòng WebSocket và D1 lưu telemetry ẩn danh. |
+| [`packages/sim`](packages/sim/)       | Luật chơi tất định, bản đồ, bot và giao thức đồng bộ trận.                                           |
+| [`packages/design`](packages/design/) | Token giao diện và các hàm vẽ dùng chung cho game và trang design system.                            |
+| [`art`](art/)                         | Nguồn sprite, âm thanh, công cụ sinh và kiểm tra asset.                                              |
 
 ## Kiểm thử và vận hành
 

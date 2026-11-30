@@ -33,6 +33,24 @@ function run(w: World, s: GameState, ticks: number, cmds: Command[] = []) {
 }
 
 describe('world', () => {
+  it.each(Object.values(MAPS))('validates the corridor graph for $id', (bundledMap) => {
+    expect(() => buildWorld(bundledMap)).not.toThrow();
+  });
+
+  it.each([
+    { label: 'through the interior', a: [15, 75], b: [137, 75] },
+    { label: 'along the wall', a: [16, 27], b: [16, 115] },
+  ] as const)('rejects an edge running $label of a room', ({ a, b }) => {
+    const invalid: MapDef = {
+      ...map,
+      corridor: {
+        nodes: { ...map.corridor.nodes, overlapA: [...a], overlapB: [...b] },
+        edges: [...map.corridor.edges, ['overlapA', 'overlapB']],
+      },
+    };
+    expect(() => buildWorld(invalid)).toThrow('edge overlapA-overlapB overlaps room TEAM DEV');
+  });
+
   it('connects every pair of rooms with an integer-length corridor path', () => {
     for (const a of map.towers)
       for (const b of map.towers) {
@@ -189,6 +207,7 @@ describe('world', () => {
     };
     expect(profileTrio(1)).toEqual(profileTrio(0));
     expect(profileTrio(2)).toEqual(profileTrio(0));
+    expect(worldTrio.paths[0]?.[5]?.points).toContainEqual([200, 267]);
   });
 
   it('dev -> accounting walks the corridor, not a straight line', () => {

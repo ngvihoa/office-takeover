@@ -96,7 +96,7 @@ new LocalMatch(world, seats, seed)  // .submit(cmd), .tick(): GameEvent[], .stat
 }
 ```
 - `kind` quyết định **luật** (team, normal, pantry, meeting, boss, server). `dept` chỉ quyết định **nội thất** khi render.
-- Nút cửa nằm ngay ngoài khung cửa. Cạnh hành lang chỉ được ngang hoặc dọc. Độ dài cạnh = khoảng cách Manhattan (số nguyên).
+- Nút cửa nằm ở ngưỡng cửa hoặc phía ngoài phòng. Cạnh hành lang chỉ được ngang hoặc dọc và có thể chạm tường tại một đầu mút. Cạnh đi xuyên phòng hoặc chạy dọc tường bị từ chối khi nạp map. Độ dài cạnh là khoảng cách Manhattan (số nguyên).
 - Khi nạp map, `sim` chạy Dijkstra từ mọi nút cửa để dựng `path[from][to] = { length, points[] }`. Có test kiểm tra: đồ thị liên thông,
   mọi phòng có ít nhất 1 cửa, map FFA đối xứng (độ dài từ mỗi phòng team đến Pantry và Phòng sếp bằng nhau).
 - Nội thất trong phòng được **bố trí tự động** theo `dept` và kích thước phòng (hàm thuần trong client), nên file map không phải liệt kê từng cái bàn.
