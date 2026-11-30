@@ -16,6 +16,22 @@ function buildGraph(map: MapDef): Graph {
     const pb = pos.get(b);
     if (!pa || !pb) throw new Error(`map ${map.id}: edge ${a}-${b} references an unknown node`);
     if (pa[0] !== pb[0] && pa[1] !== pb[1]) throw new Error(`map ${map.id}: edge ${a}-${b} is not axis-aligned`);
+    const axis = pa[0] === pb[0] ? 1 : 0;
+    const crossAxis = axis === 0 ? 1 : 0;
+    const start = Math.min(pa[axis], pb[axis]);
+    const end = Math.max(pa[axis], pb[axis]);
+    const fixed = pa[crossAxis];
+    for (const { name, rect } of map.towers) {
+      const [x, y, w, h] = rect;
+      const roomStart = axis === 0 ? x : y;
+      const roomEnd = roomStart + (axis === 0 ? w : h);
+      const acrossStart = crossAxis === 0 ? x : y;
+      const acrossEnd = acrossStart + (crossAxis === 0 ? w : h);
+      // A door may meet the wall at an endpoint, but a segment cannot follow or cross it.
+      if (fixed >= acrossStart && fixed <= acrossEnd && Math.max(start, roomStart) < Math.min(end, roomEnd)) {
+        throw new Error(`map ${map.id}: edge ${a}-${b} overlaps room ${name}`);
+      }
+    }
     const len = Math.abs(pa[0] - pb[0]) + Math.abs(pa[1] - pb[1]);
     adj.get(a)?.push({ to: b, len });
     adj.get(b)?.push({ to: a, len });
