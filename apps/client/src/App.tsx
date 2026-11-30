@@ -284,7 +284,7 @@ export function App() {
 
   const handleCreateOnlineRoom = async (playerName: string) => {
     try {
-      const res = await fetch('/api/room/create', { method: 'POST' });
+      const res = await fetch('api/room/create', { method: 'POST' });
       if (!res.ok) throw new Error('Create room failed');
       const { code } = (await res.json()) as { code: string };
       setupRoomClient(code, playerName);

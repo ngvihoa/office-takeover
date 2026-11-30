@@ -4,6 +4,8 @@ import { RoomDO } from './room';
 
 export { RoomDO };
 
+const GAME_PREFIX = '/game/office-takeover';
+
 interface Env {
   TELEMETRY_DB: D1Database;
   ROOM?: DurableObjectNamespace;
@@ -150,10 +152,36 @@ async function route(request: Request, env: Env): Promise<Response> {
   return env.ASSETS.fetch(request);
 }
 
+async function routeGame(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  if (url.pathname === GAME_PREFIX) {
+    url.pathname = `${GAME_PREFIX}/`;
+    return Response.redirect(url.href, 308);
+  }
+  if (!url.pathname.startsWith(`${GAME_PREFIX}/`)) return route(request, env);
+
+  url.pathname = url.pathname.slice(GAME_PREFIX.length);
+  const response = await route(new Request(url, request), env);
+  const location = response.headers.get('Location');
+  if (location?.startsWith('/') && !location.startsWith('//')) {
+    const redirect = new Response(response.body, response);
+    redirect.headers.set('Location', `${GAME_PREFIX}${location}`);
+    return redirect;
+  }
+  if (!response.body || !response.headers.get('Content-Type')?.startsWith('text/html')) return response;
+  return new HTMLRewriter()
+    .on('base', {
+      element(element) {
+        element.setAttribute('href', `${GAME_PREFIX}/`);
+      },
+    })
+    .transform(response);
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     try {
-      return secureResponse(await route(request, env), env);
+      return secureResponse(await routeGame(request, env), env);
     } catch {
       return secureResponse(new Response(null, { status: 500 }), env);
     }

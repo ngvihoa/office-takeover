@@ -10,6 +10,7 @@ try {
 }
 
 export default defineConfig({
+  base: './',
   plugins: [preact()],
   define: { __BUILD_VERSION__: JSON.stringify(buildVersion) },
   server: { port: 5173 },

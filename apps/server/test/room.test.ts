@@ -58,13 +58,14 @@ describe('multiplayer room api and durable object', () => {
     expect(res.status).toBe(405);
   });
 
-  it('connects via websocket to /ws/room/:code and joins lobby', async () => {
-    const codeRes = await worker.dispatchFetch('https://game.example/api/room/create', {
+  it.each(['', '/game/office-takeover'])('connects via websocket and joins lobby (prefix: %s)', async (prefix) => {
+    const base = `https://game.example${prefix}`;
+    const codeRes = await worker.dispatchFetch(`${base}/api/room/create`, {
       method: 'POST',
     });
     const { code } = (await codeRes.json()) as { code: string };
 
-    const wsResponse = await worker.dispatchFetch(`https://game.example/ws/room/${code}`, {
+    const wsResponse = await worker.dispatchFetch(`${base}/ws/room/${code}`, {
       headers: { Upgrade: 'websocket' },
     });
     expect(wsResponse.status).toBe(101);

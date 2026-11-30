@@ -35,7 +35,7 @@ export function LobbyScreen({ code, client, status, hostId, maxSeats, mapId, sea
   const mySeatState = mySeat !== null ? seats[mySeat] : null;
 
   const copyInviteLink = () => {
-    const url = `${window.location.origin}${window.location.pathname}?room=${code}`;
+    const url = new URL(`?room=${code}`, document.baseURI).href;
     void navigator.clipboard?.writeText(url).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
