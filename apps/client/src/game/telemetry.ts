@@ -115,7 +115,7 @@ export class MatchTelemetry {
       this.finalReport = this.report();
       if (!this.options.settings().telemetry) return;
       const summary: TelemetryMatch = { ...this.report(), sessionId: sessionId(), endReason, playerRank };
-      navigator.sendBeacon('/api/telemetry', new Blob([JSON.stringify(summary)], { type: 'application/json' }));
+      navigator.sendBeacon('api/telemetry', new Blob([JSON.stringify(summary)], { type: 'application/json' }));
     } catch {
       // Best effort only: no retry, fallback fetch, queue, or gameplay dependency.
     }

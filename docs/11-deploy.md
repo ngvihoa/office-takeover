@@ -74,6 +74,26 @@ production đang có bằng ID môi trường khác.
 
 ## 3. Domain, Access và rate limit trước khi mở đường truy cập
 
+### Đường dẫn game trên `noah.io.vn`
+
+Địa chỉ chính đã chọn là `https://noah.io.vn/game/office-takeover/`. Wrangler khai báo
+hai Workers Routes trong zone `noah.io.vn`: đường dẫn không có dấu `/` cuối chuyển
+hướng về địa chỉ chính, còn `/game/office-takeover/*` phục vụ game. Dùng địa chỉ có
+dấu `/` cuối cho link mời `?room=CODE` để wildcard khớp cả query string.
+
+Zone và Worker cần cùng tài khoản Cloudflare, với bản ghi `noah.io.vn` ở chế độ
+**Proxied**. Sau khi deploy, kiểm tra địa chỉ chính trả game, link mời và WebSocket
+hoạt động, và trang chủ `noah.io.vn/` vẫn tới website hiện tại. Đường dẫn game
+trên `noah.io.vn` phục vụ playtest công khai theo quyết định tạm bỏ đăng nhập.
+
+Đã kiểm tra trên Cloudflare ngày 30/11/2026 với Worker version
+`cf28c3e9-5f8a-43b7-82c5-1f202bae187e`: URL game và link mời trả `200` khi chưa đăng
+nhập, tạo phòng và vào lobby qua WebSocket thành công. Đường dẫn không có dấu `/` cuối
+trả `308` về URL chính. Trang chủ domain vẫn chuyển tới `www.noah.io.vn`.
+
+Nếu áp dụng rate limit telemetry trên zone này, biểu thức phải khớp
+`/game/office-takeover/api/telemetry` vì WAF xét URL trước khi Worker bỏ tiền tố.
+
 ### Hostname hiện tại và Custom Domain tùy chọn
 
 Theo người vận hành, `https://office-takeover.nvhoa29702.workers.dev` hiện đã được

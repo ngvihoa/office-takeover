@@ -37,12 +37,7 @@ export class RoomClient {
 
     this.setStatus('connecting');
 
-    const wsUrl =
-      url ??
-      (() => {
-        const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-        return `${proto}//${window.location.host}/ws/room/${this.code.toUpperCase()}`;
-      })();
+    const wsUrl = url ?? `ws/room/${this.code.toUpperCase()}`;
 
     try {
       this.ws = new WebSocket(wsUrl);

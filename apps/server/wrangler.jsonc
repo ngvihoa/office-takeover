@@ -3,9 +3,12 @@
   "name": "office-takeover",
   "main": "src/index.ts",
   "compatibility_date": "2026-07-30",
-  // Existing workers.dev hostname is protected by a self-hosted Access application.
   "workers_dev": true,
   "preview_urls": false,
+  "routes": [
+    { "pattern": "noah.io.vn/game/office-takeover", "zone_name": "noah.io.vn" },
+    { "pattern": "noah.io.vn/game/office-takeover/*", "zone_name": "noah.io.vn" }
+  ],
   "vars": { "EMBED_ALLOWED_ORIGINS": "" },
   "assets": {
     "directory": "../client/dist",

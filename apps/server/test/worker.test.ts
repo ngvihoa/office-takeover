@@ -369,7 +369,7 @@ describe('anonymous telemetry HTTP Worker + D1', () => {
   it('preserves static asset body, content type, ETag and HEAD/304 status while adding headers', async () => {
     const asset = await worker.dispatchFetch('https://game.example/asset.txt');
     expect(asset.status).toBe(200);
-    expect(await asset.text()).toBe('Static asset fixture.\n');
+    expect(await asset.text()).toBe(await readFile(`${root}test/fixtures/assets/asset.txt`, 'utf8'));
     expect(asset.headers.get('content-type')).toContain('text/plain');
     const etag = asset.headers.get('etag');
     expect(etag).toBeTruthy();
@@ -400,5 +400,31 @@ describe('anonymous telemetry HTTP Worker + D1', () => {
     expect(wrongMethod.headers.get('allow')).toBe('POST');
     expect((await worker.dispatchFetch('https://game.example/api/unknown')).status).toBe(404);
     expect(await database.prepare('SELECT COUNT(*) AS count FROM telemetry_matches').first('count')).toBe(0);
+  });
+
+  it('serves HTML, static files and telemetry under the game prefix', async () => {
+    const base = 'https://game.example/game/office-takeover';
+    const redirect = await worker.dispatchFetch(`${base}?room=ABCD`, { redirect: 'manual' });
+    expect(redirect.status).toBe(308);
+    expect(redirect.headers.get('location')).toBe(`${base}/?room=ABCD`);
+
+    for (const path of ['/', '/some/client/route']) {
+      const page = await worker.dispatchFetch(`${base}${path}`);
+      expect(page.status).toBe(200);
+      expect(await page.text()).toContain('<base href="/game/office-takeover/">');
+      expectSecurityHeaders(page);
+    }
+
+    const asset = await worker.dispatchFetch(`${base}/asset.txt`);
+    const rootAsset = await worker.dispatchFetch('https://game.example/asset.txt');
+    expect(asset.status).toBe(200);
+    expect(await asset.text()).toBe(await rootAsset.text());
+    expect((await worker.dispatchFetch(`${base}/api/unknown`)).status).toBe(404);
+    const telemetry = await worker.dispatchFetch(`${base}/api/telemetry`, {
+      method: 'POST',
+      body: JSON.stringify(match),
+    });
+    expect(telemetry.status).toBe(204);
+    expect(await database.prepare('SELECT COUNT(*) AS count FROM telemetry_matches').first('count')).toBe(1);
   });
 });

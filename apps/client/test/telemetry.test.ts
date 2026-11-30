@@ -94,7 +94,7 @@ it('sends one bounded summary at match end, excludes pauses, and freezes its end
   window.dispatchEvent(new Event('pagehide'));
   telemetry.finish('left');
   expect(sendBeacon).toHaveBeenCalledTimes(1);
-  expect(sendBeacon.mock.calls[0]?.[0]).toBe('/api/telemetry');
+  expect(sendBeacon.mock.calls[0]?.[0]).toBe('api/telemetry');
   const body = sendBeacon.mock.calls[0]?.[1] as Blob;
   const text = await body.text();
   const summary = JSON.parse(text);

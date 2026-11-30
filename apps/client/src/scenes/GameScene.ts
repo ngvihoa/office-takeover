@@ -110,9 +110,8 @@ export class GameScene extends Phaser.Scene {
 
   preload() {
     this.load.once('loaderror', () => this.options.onLoadError?.());
-    if (!this.textures.exists('office')) this.load.atlas('office', '/art/atlas.png', '/art/atlas.json');
-    if (!this.cache.audio.exists('sfx'))
-      this.load.audioSprite('sfx', '/art/sfx.json', ['/art/sfx.ogg', '/art/sfx.m4a']);
+    if (!this.textures.exists('office')) this.load.atlas('office', 'art/atlas.png', 'art/atlas.json');
+    if (!this.cache.audio.exists('sfx')) this.load.audioSprite('sfx', 'art/sfx.json', ['art/sfx.ogg', 'art/sfx.m4a']);
   }
 
   create() {

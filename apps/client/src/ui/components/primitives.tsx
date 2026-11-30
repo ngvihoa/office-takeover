@@ -43,7 +43,7 @@ export function Logo() {
   return (
     <div class="game-logo">
       <h1 class="logo-title">
-        <img class="logo-wordmark" src="/art/branding/logo.png" width={240} height={100} alt="Office Takeover" />
+        <img class="logo-wordmark" src="art/branding/logo.png" width={240} height={100} alt="Office Takeover" />
       </h1>
       <div class="logo-tagline">
         <span class="logo-badge">V1</span>
