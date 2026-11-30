@@ -45,7 +45,7 @@ Trong trận chỉ dùng Phaser.
 | Tỉ lệ gửi | Cuộn chuột (kể cả khi đang kéo) | `1` 25% · `2` 50% · `3` 75% · `4` 100% | MVP |
 | Nâng cấp | Double-click tháp mình | `E` (tháp đang chọn) | MVP |
 | Kỹ năng | Click icon kỹ năng, rồi click mục tiêu (nếu cần) | `Q`, `W`. Bấm lại hoặc `Esc` để huỷ ngắm | MVP |
-| Xem thông số | Rê chuột lên tháp: tooltip (chủ, cấp, sức chứa, tốc độ sinh) | Giữ `Alt` để hiện cho mọi tháp | V1 |
+| Xem thông số | Rê chuột lên tháp: thông số và gợi ý thao tác hiện ở thanh dưới | Giữ `Alt` để hiện thông số cho mọi tháp | V1 |
 | Tuyến tiếp tế | `Shift` + kéo giữa 2 tháp mình. Click phải lên tuyến để huỷ | — | V2 |
 | Emote | Icon góc dưới phải | `T` rồi `1`–`6` | V1 |
 | Menu | — | `Esc` khi không có gì đang chọn. Offline thì tạm dừng | MVP |

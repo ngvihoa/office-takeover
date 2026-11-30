@@ -222,8 +222,8 @@ Biển cửa hiển thị **số nhân viên** của một phòng. Dùng trên b
 Cấu tạo theo thứ tự vẽ: thảm sàn (tint đội) → nội thất (ghế màu đội) → tường (3) + mặt tường trên (12) → cửa (khoảng hở 18, thảm cửa màu đội) → tên phòng trên mặt tường (`type.caption`) + sao cấp → biển số.
 | Trạng thái tương tác | Hiển thị |
 |---|---|
-| hover (phòng mình) | viền trong 1lpx `white` quanh phòng |
-| hover (phòng khác) | không đổi (tránh nhiễu) và tooltip sau 400ms |
+| hover (phòng mình) | viền trong 1lpx `white` quanh phòng, thông tin phòng ở thanh dưới |
+| hover (phòng khác) | thông tin phòng ở thanh dưới |
 | được chọn | viền ngoài nét đứt 2/2 màu đội, chạy "kiến bò" `steps` mỗi 160ms |
 | đích hợp lệ khi kéo | viền ngoài 1lpx `accent` nhấp nháy `pulse` |
 | đích không hợp lệ | con trỏ cấm, không đổi phòng |
@@ -282,7 +282,7 @@ Nội dung: avatar 16×16 phóng ×3 (48) · tên · badge loại (Người / Bo
 
 ### 8.15 Tooltip (Cả hai)
 Nền `ink`, chữ trắng `type.body`, padding 4, mũi tên 3lpx, `elev.1`, hiện sau 400ms, rộng tối đa 160.
-Tooltip phòng: tên phòng · chủ (cờ + tên) · `nhân viên / sức chứa` · tốc độ tuyển (+1/1s) · cấp.
+Thông tin phòng khi rê chuột nằm ở thanh dưới HUD, gồm tên, cấp, `nhân viên / sức chứa` và gợi ý thao tác.
 
 ### 8.16 Banner (CV) và Toast (DOM)
 - **Banner sự kiện** `[V2]`: dải cao 20 ở giữa phía trên toà nhà (y 24), nền `info`, chữ trắng in hoa, icon 16, thanh đếm ngược 2lpx. Vào/ra `motion.slow`.

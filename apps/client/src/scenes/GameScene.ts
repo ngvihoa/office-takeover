@@ -946,20 +946,20 @@ export class GameScene extends Phaser.Scene {
               : def.kind === 'boss'
                 ? ' · Tốc +20%'
                 : def.kind === 'server'
-                  ? ' · Firewall'
+                  ? ' · Tường lửa'
                   : '';
         const isMine = tower.owner === this.localSeat;
         const cost = world.config.upgradeCost[tower.level - 1] ?? 999;
         const canUp = isMine && tower.level < MAX_LEVEL && tower.troops >= cost;
         if (isMine) {
           const upInfo = canUp
-            ? ` · Đủ lên C${tower.level + 1} [E]`
+            ? ` · E/nhấp đúp: lên C${tower.level + 1} (${cost} quân)`
             : tower.level < MAX_LEVEL
               ? ` · Cần ${cost}q lên C${tower.level + 1}`
               : ' · Cấp tối đa';
           statusText = `[${def.name}] C${tower.level} (${tower.troops}/${cap})${upInfo}${perk}`;
         } else {
-          statusText = `[${def.name}] ${ownerName} · C${tower.level} · Quân ${tower.troops}/${cap}${perk}`;
+          statusText = `[${def.name}] ${ownerName} · C${tower.level} (${tower.troops}/${cap})${perk} · Nhấp phải để gửi`;
         }
       }
     }
@@ -1049,38 +1049,6 @@ export class GameScene extends Phaser.Scene {
           tooltip(g, 568, 338, ['Phím Space: Chọn tất cả phòng', 'Gom toàn bộ các phòng của bạn để điều quân'], 150);
         } else if (p.x >= 596) {
           tooltip(g, 614, 338, ['Phím T: Vòng xoay biểu cảm', 'Bấm phím 1–6 để gửi biểu cảm pixel'], 140);
-        }
-      } else if (target !== undefined) {
-        const def = world.map.towers[target];
-        const tower = state.towers[target];
-        if (def && tower) {
-          const isMine = tower.owner === this.localSeat;
-          const ownerName = tower.owner === null ? 'Trung lập' : NAMES[tower.owner];
-          const cap = capacity(world, tower.level, def.id);
-          const perk =
-            def.kind === 'pantry'
-              ? ' · Hồi quân x2'
-              : def.kind === 'meeting'
-                ? ' · Thủ (-25% st)'
-                : def.kind === 'boss'
-                  ? ' · Tốc độ quân +20%'
-                  : def.kind === 'server'
-                    ? ' · Tường lửa'
-                    : '';
-          const cost = world.config.upgradeCost[tower.level - 1] ?? 999;
-          const canUp = isMine && tower.level < MAX_LEVEL && tower.troops >= cost;
-          const tipAction = isMine
-            ? canUp
-              ? `Double-click / phím E: Lên Cấp ${tower.level + 1} (${cost} quân)`
-              : tower.level < MAX_LEVEL
-                ? `Click: chọn · Cần ${cost} quân để lên Cấp ${tower.level + 1}`
-                : 'Cấp tối đa (Level 3)'
-            : 'Click phải: điều quân tới đây';
-          const tipLines = [
-            `${def.name} (${ownerName}) · Cấp ${tower.level} · Quân ${tower.troops}/${cap}${perk}`,
-            tipAction,
-          ];
-          tooltip(g, def.rect[0] + Math.floor(def.rect[2] / 2), def.rect[1] + def.rect[3], tipLines, 150);
         }
       }
     }

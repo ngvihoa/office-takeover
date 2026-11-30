@@ -256,7 +256,7 @@ function drawHudParts(g: Painter, t: number) {
   playerChip(g, 88, 80, 62, 'p2', 'Minh', 3);
   playerChip(g, 156, 80, 70, 'p3', 'Bot A', 0, { eliminated: true });
   playerChip(g, 232, 80, 70, 'p4', 'Lan', 2, { disconnected: true });
-  tooltip(g, 420, 106, ['TEAM DEV · Bạn', '22 / 50 nhân viên', 'Tuyển +1 mỗi 0.8s · Cấp 2'], 130);
+  tooltip(g, 420, 106, ['Phím E: Mở rộng phòng', 'Tốn nhân viên để tăng cấp'], 130);
   for (const [i, tm] of (['p1', 'p2', 'p3', 'p4'] as const).entries())
     squad(g, 560 + (i % 2) * 40, 40 + Math.floor(i / 2) * 40, tm, [5, 12, 3, 27][i] ?? 5, Math.floor(t / 250) % 2);
 }
